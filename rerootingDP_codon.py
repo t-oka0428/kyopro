@@ -3,14 +3,14 @@
 from collections import deque
 from typing import Callable
 
-def rerootingDP(
+def rerootingDP[T, V](
     G: list[list[int]],
-    e: int,
-    merge: Callable[[int, int], int],
-    put_vertex: Callable[[int, int], int],
-    put_edge: Callable[[int, int, int], int],
+    e: T,
+    merge: Callable[[T, T], T],
+    put_vertex: Callable[[T, int], V],
+    put_edge: Callable[[V, int, int], T],
     root: int = 0,
-) -> list[int]:
+) -> list[V]:
   N: int = len(G)
   G0: list[list[int]] = [[] for _ in range(N)]
   L: list[bool] = [False for _ in range(N)]
@@ -28,10 +28,10 @@ def rerootingDP(
         parent[i] = n
         G0[n].append(i)
 
-  sub_agg: list[int] = [e for _ in range(N)]
-  to_p: list[int] = [e for _ in range(N)]
+  sub_agg: list[T] = [e for _ in range(N)]
+  to_p: list[T] = [e for _ in range(N)]
   for p in reversed(P):
-    acc: int = e
+    acc: T = e
     for c in G0[p]:
       acc = merge(acc, to_p[c])
     sub_agg[p] = acc
@@ -39,8 +39,8 @@ def rerootingDP(
     if u != -1:
       to_p[p] = put_edge(put_vertex(acc, p), u, p)
 
-  SL: list[list[int]] = [[e for _ in range(len(G0[i]) + 1)] for i in range(N)]
-  SR: list[list[int]] = [[e for _ in range(len(G0[i]) + 1)] for i in range(N)]
+  SL: list[list[T]] = [[e for _ in range(len(G0[i]) + 1)] for i in range(N)]
+  SR: list[list[T]] = [[e for _ in range(len(G0[i]) + 1)] for i in range(N)]
   for i in range(N):
     g: int = len(G0[i])
     for j in range(1, g + 1):
@@ -50,14 +50,14 @@ def rerootingDP(
       c: int = G0[i][j]
       SR[i][j] = merge(SR[i][j + 1], to_p[c])
 
-  dp_u: list[int] = [e for _ in range(N)]
-  dp: list[int] = [e for _ in range(N)]
+  dp_u: list[T] = [e for _ in range(N)]
+  dp: list[V] = [put_vertex(e, i) for i in range(N)]
   for p in P:
     dp[p] = put_vertex(merge(sub_agg[p], dp_u[p]), p)
     g: int = len(G0[p])
     for i in range(g):
       c: int = G0[p][i]
-      acc: int = merge(merge(SL[p][i], SR[p][i + 1]), dp_u[p])
+      acc: T = merge(merge(SL[p][i], SR[p][i + 1]), dp_u[p])
       dp_u[c] = put_edge(put_vertex(acc, p), c, p)
 
   return dp
