@@ -1,3 +1,5 @@
+#https://github.com/t-oka0428/kyopro/blob/main/rerootingDP.py
+
 import collections
 
 def rerootingDP(G,e,merge,put_vertex,put_edge,root = 0):
