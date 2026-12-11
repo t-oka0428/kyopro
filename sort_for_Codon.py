@@ -1,3 +1,4 @@
+# https://github.com/t-oka0428/kyopro/blob/main/sort_for_Codon.py
 class K[T, F]:
   obj: T
   cmp: F
