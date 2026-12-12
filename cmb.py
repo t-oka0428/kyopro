@@ -1,3 +1,5 @@
+# https://github.com/t-oka0428/kyopro/blob/main/cmb.py
+
 mod = #
 cmb_max = #
 cmb_E = [1,1]
