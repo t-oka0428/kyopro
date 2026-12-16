@@ -1,3 +1,5 @@
+# https://github.com/t-oka0428/kyopro/blob/main/LiChaoTree_Codon.py
+
 from bisect import bisect_left
 from typing import Optional, Tuple, List
 
