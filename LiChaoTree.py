@@ -1,3 +1,5 @@
+# https://github.com/t-oka0428/kyopro/blob/main/LiChaoTree.py
+
 from bisect import bisect_left
 
 class LiChaoTree:
